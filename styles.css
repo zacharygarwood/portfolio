@@ -61,6 +61,31 @@
     font-family: var(--font-sans);
 }
 
+/* set from localStorage in each page's head; the toggle lives on the home page */
+:root[data-theme="dark"] {
+    --bg: #161615;
+    --surface: #222220;
+    --text: #ececea;
+    --text-muted: #a3a39d;
+    --accent: #d4d4cf;
+    --rule: #ffffff1f;
+    color-scheme: dark;
+}
+
+:root[data-theme="dark"] .summary a,
+:root[data-theme="dark"] .release-meta a {
+    text-decoration-color: #ffffff40;
+}
+
+:root[data-theme="dark"] .release-image {
+    border-color: #ffffff26;
+}
+
+/* the rating overlay stays dark in both themes, so its text stays light */
+:root[data-theme="dark"] .cover-rating {
+    color: #fdfdfc;
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -218,6 +243,23 @@ main {
 
 .subtle:hover {
     color: var(--text);
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+/* show the icon for the theme you'd switch to */
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
 }
 
 .social-icon {
