@@ -29,9 +29,9 @@ function coverFor(folder, item) {
     }
     cover.appendChild(rating);
 
-    // touch screens keep :hover stuck on the last tapped cover, so they toggle .tapped instead
+    // clicking pins the rating open, so several can be compared at once
     cover.addEventListener('click', function () {
-        if (window.matchMedia('(hover: none)').matches) cover.classList.toggle('tapped');
+        cover.classList.toggle('tapped');
     });
     return cover;
 }
