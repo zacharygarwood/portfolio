@@ -234,8 +234,9 @@ self.addEventListener('fetch', function (event) {
 
     const dest = req.destination;
 
-    // Pages, CSS and JS: leave to the network so edits are never stale.
-    if (req.mode === 'navigate' || dest === 'document' || dest === 'style' || dest === 'script') return;
+    // Pages, CSS and JS: leave to the network so edits are never stale. The empty
+    // destination is fetch(), which the home page uses to read other pages.
+    if (req.mode === 'navigate' || dest === '' || dest === 'document' || dest === 'style' || dest === 'script') return;
 
     // Images, video and fonts: cache first - these never change in place.
     event.respondWith(

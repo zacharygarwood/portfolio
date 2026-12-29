@@ -59,7 +59,7 @@
     <main>
         <div class="page">
             <header class="page-heading"><h1>books</h1></header>
-            <div class="cover-grid"></div>
+            <section class="library widget"></section>
             <footer class="page-footer">
                 <span class="header-line">
                     <a href="/">zachary garwood</a>
@@ -78,16 +78,10 @@
             </footer>
         </div>
     </main>
-    <script src="/covers.js"></script>
-    <script>
-        renderCovers("books", [
-            { title: "The Will of the Many", image: "the-will-of-the-many", score: 10 },
-            { title: "1984", image: "1984", score: 9 },
-            { title: "The Strength of the Few", image: "the-strength-of-the-few", score: 8 },
-            { title: "Abundance", image: "abundance", score: 6 },
-            { title: "Mickey7", image: "mickey-7", score: 6 },
-            { title: "A Short History of Nearly Everything", image: "a-short-history-of-nearly-everything", score: 5 },
-        ]);
+    <script type="module">
+        import { books } from '/books.js';
+        import { showLibrary } from '/library.js';
+        showLibrary('books', books);
     </script>
     <script src="/gameboy.js"></script>
     <script src="/kirby.js"></script>
