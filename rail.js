@@ -170,7 +170,7 @@ export function createRail(wall, getShown) {
     const reset = () => { stale = true; paint(); };
     addEventListener('resize', reset);
 
-    return { paint, reset, goTo };
+    return { paint, reset };
 }
 
 // The cover that rides beside the pointer.

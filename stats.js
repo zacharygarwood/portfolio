@@ -23,9 +23,9 @@ function groupBy(items, namesOf) {
 const best = (groups, least) => groups.filter(g => g.items.length >= least)
     .sort((a, b) => b.average - a.average || b.items.length - a.items.length)[0];
 
-// open(item, from) shows an item up close. The result's scoreCovers maps each item to its
-// cover in the scores chart, so the wall's covers can fly to and from it.
-export function createStats(kind, items, open) {
+// The result's scoreCovers maps each item to its cover in the scores chart, so the wall's
+// covers can fly to and from it.
+export function createStats(kind, items) {
     const room = el('div', 'stats');
     const scoreCovers = new Map();
     const tip = createTip();
@@ -33,7 +33,7 @@ export function createStats(kind, items, open) {
     const isSmall = () => width() < 640;
 
     function cover(item) {
-        const node = button('mini', () => { tip.hide(); open(item, node); });
+        const node = button('mini', () => tip.show(node, item));
         node.append(coverImage(item.src));
         node.setAttribute('aria-label', `${item.title}, ${item.score} out of 10`);
         node.style.setProperty('--tint', item.color || '');
@@ -206,13 +206,14 @@ export function createStats(kind, items, open) {
     return { room, build, reveal, scoreCovers };
 }
 
-// The title and score that float over a small cover on hover.
+// The title and score that float over a small cover on hover, or on a tap.
 function createTip() {
     const tip = el('div', 'widget tip');
     tip.hidden = true;
     document.body.append(tip);
     const hide = () => { tip.hidden = true; };
     addEventListener('scroll', hide, { passive: true });
+    addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') hide(); });
 
     function show(node, item) {
         tip.replaceChildren(el('b', '', item.title), scoreLabel(item.score));

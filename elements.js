@@ -52,16 +52,9 @@ const ICONS = {
     grid: '<path d="M4 4h6v7H4zM14 4h6v7h-6zM4 15h6v5H4zM14 15h6v5h-6z"/>',
     left: '<path d="M20 12H5M11 5l-7 7 7 7"/>',
     right: '<path d="M4 12h15M13 5l7 7-7 7"/>',
-    year: '<path d="M4 6h16v14H4zM4 10.5h16M8.5 3.5V8M15.5 3.5V8"/>',
-    person: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6"/>',
-    genre: '<path d="M4 4h8l8.5 8.5-8 8L4 12z"/><circle cx="8.5" cy="8.5" r="1.2"/>',
-    country: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/>',
-    series: '<path d="M12 4l9 4.5-9 4.5-9-4.5zM3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/>',
-    studio: '<path d="M4 20.5V9l6 3.5V9l6 3.5V4h4v16.5zM8 16.5h1M12 16.5h1M16 16.5h1"/>',
-    pages: '<path d="M12 6.5C9.5 4.7 6.5 4.5 3.5 5v13.5c3-.5 6-.3 8.5 1.5 2.5-1.8 5.5-2 8.5-1.5V5c-3-.5-6-.3-8.5 1.5zM12 6.5V20"/>',
 };
 
-export function icon(name) {
+function icon(name) {
     const node = svg('icon', '0 0 24 24', ICONS[name]);
     node.setAttribute('aria-hidden', 'true');
     return node;

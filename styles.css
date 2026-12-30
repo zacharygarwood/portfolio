@@ -640,10 +640,6 @@ html:has(.page-top) {
     font-size: 1.75rem;
 }
 
-.close-up .score {
-    font-size: 2.5rem;
-}
-
 .serif-title {
     font: 400 28px/1.2 var(--font-serif);
 }
@@ -864,7 +860,8 @@ html:has(.page-top) {
     transition: opacity 0.2s;
 }
 
-.item:focus-visible .over {
+.item:focus-visible .over,
+.item[aria-pressed="true"] .over {
     opacity: 1;
 }
 
@@ -877,79 +874,6 @@ html:has(.page-top) {
 .cameo {
     width: 64px;
     height: auto;
-}
-
-/* ---------- one cover, up close ---------- */
-
-.close-up {
-    max-width: min(860px, 100vw - 40px);
-    max-height: none;
-    margin: auto;
-    background: none;
-    border: 0;
-    overflow: visible;
-    cursor: zoom-out;
-}
-
-.close-up[open] {
-    display: flex;
-    align-items: flex-end;
-    gap: 36px;
-}
-
-.close-up::backdrop {
-    background: var(--bg);
-    opacity: 0.95;
-}
-
-.close-up > img {
-    display: block;
-    min-width: 0;
-    height: min(76vh, 720px);
-    aspect-ratio: 2 / 3;
-    object-fit: cover;
-    border-radius: 3px;
-}
-
-.close-up-words {
-    width: 270px;
-    min-width: 0;
-}
-
-.close-up .serif-title {
-    margin: 18px 0 16px;
-    text-wrap: balance;
-}
-
-.close-up .close-up-shut {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-}
-
-.facts {
-    display: grid;
-    justify-items: start;
-    gap: 9px;
-}
-
-.fact {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-}
-
-.fact .icon {
-    width: 17px;
-    height: 17px;
-    opacity: 0.6;
-}
-
-.note {
-    max-width: 34ch;
-    margin-top: 12px;
-    font: italic 400 16px/1.4 var(--font-serif);
 }
 
 /* ---------- the rail, which stands in for the browser's scrollbar ---------- */
@@ -1345,25 +1269,6 @@ html.railed {
     .wall {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
-    }
-
-    .close-up[open] {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-    }
-
-    .close-up > img {
-        width: auto;
-        height: 48svh;
-    }
-
-    .close-up-words {
-        width: 100%;
-    }
-
-    .close-up .serif-title {
-        margin: 12px 0;
     }
 
     .part {

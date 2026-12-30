@@ -1,5 +1,5 @@
 // Movies, best first. Images are images/movies/<image>.webp.
-// country is only given when it isn't the United States; note is an optional line shown when the poster is opened.
+// country is only given when it isn't the United States.
 export const movies = [
     { title: "Parasite", image: "parasite", score: 10, year: 2019, genre: "Thriller", directors: ["Bong Joon Ho"], country: "South Korea", cameo: { image: "scorsese", alt: "Martin Scorsese, hands raised" } },
     { title: "The Shawshank Redemption", image: "the-shawshank-redemption", score: 10, year: 1994, genre: "Drama", directors: ["Frank Darabont"] },
@@ -29,9 +29,10 @@ export const movies = [
     { title: "Office Space", image: "office-space", score: 8, year: 1999, genre: "Comedy", directors: ["Mike Judge"] },
     { title: "Fight Club", image: "fight-club", score: 8, year: 1999, genre: "Drama", directors: ["David Fincher"] },
     { title: "American Psycho", image: "american-psycho", score: 8, year: 2000, genre: "Horror", directors: ["Mary Harron"] },
-    { title: "Reservoir Dogs", image: "reservoir-dogs", score: 8, year: 1992, genre: "Crime", directors: ["Quentin Tarantino"] },
-    { title: "Bugonia", image: "bugonia", score: 8, year: 2025, genre: "Sci-Fi", directors: ["Yorgos Lanthimos"] },
     { title: "Fargo", image: "fargo", score: 8, year: 1996, genre: "Crime", directors: ["Joel & Ethan Coen"] },
+    { title: "Lawrence of Arabia", image: "lawrence-of-arabia", score: 8, year: 1962, genre: "Drama", directors: ["David Lean"], country: "United Kingdom" },
+    { title: "Bugonia", image: "bugonia", score: 8, year: 2025, genre: "Sci-Fi", directors: ["Yorgos Lanthimos"] },
+    { title: "Reservoir Dogs", image: "reservoir-dogs", score: 8, year: 1992, genre: "Crime", directors: ["Quentin Tarantino"] },
     { title: "The Straight Story", image: "the-straight-story", score: 8, year: 1999, genre: "Drama", directors: ["David Lynch"] },
     { title: "Get Out", image: "get-out", score: 8, year: 2017, genre: "Horror", directors: ["Jordan Peele"] },
     { title: "The Big Lebowski", image: "the-big-lebowski", score: 8, year: 1998, genre: "Comedy", directors: ["Joel & Ethan Coen"] },
@@ -45,7 +46,6 @@ export const movies = [
     { title: "12 Angry Men", image: "12-angry-men", score: 8, year: 1957, genre: "Drama", directors: ["Sidney Lumet"] },
     { title: "Pulp Fiction", image: "pulp-fiction", score: 8, year: 1994, genre: "Crime", directors: ["Quentin Tarantino"] },
     { title: "JAWS", image: "jaws", score: 8, year: 1975, genre: "Thriller", directors: ["Steven Spielberg"] },
-    { title: "Lawrence of Arabia", image: "lawrence-of-arabia", score: 8, year: 1962, genre: "Drama", directors: ["David Lean"], country: "United Kingdom" },
     { title: "Inglorious Basterds", image: "inglorious-basterds", score: 8, year: 2009, genre: "War", directors: ["Quentin Tarantino"] },
     { title: "Inception", image: "inception", score: 8, year: 2010, genre: "Sci-Fi", directors: ["Christopher Nolan"] },
     { title: "The Debut", image: "the-debut", score: 8, year: 2026, genre: "Comedy", directors: ["Jesse Eisenberg"] },
@@ -73,5 +73,6 @@ export const movies = [
     { title: "There Will Be Blood", image: "there-will-be-blood", score: 6, year: 2007, genre: "Drama", directors: ["Paul Thomas Anderson"] },
     { title: "Lost in Translation", image: "lost-in-translation", score: 6, year: 2003, genre: "Drama", directors: ["Sofia Coppola"] },
     { title: "Close-Up", image: "close-up", score: 6, year: 1990, genre: "Documentary", directors: ["Abbas Kiarostami"], country: "Iran" },
+    { title: "Shin Godzilla", image: "shin-godzilla", score: 5, year: 2016, genre: "Sci-Fi", directors: ["Hideaki Anno", "Shinji Higuchi"], country: "Japan" },
     { title: "Mickey 17", image: "mickey-17", score: 3, year: 2025, genre: "Sci-Fi", directors: ["Bong Joon Ho"] },
 ];

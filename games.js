@@ -1,5 +1,5 @@
 // Games, best first. Images are images/games/<image>.webp.
-// series is optional; note is an optional line shown when the cover is opened.
+// series is optional.
 export const games = [
     { title: "Hollow Knight", image: "hollow-knight", score: 10, year: 2017, genre: "Metroidvania", studio: "Team Cherry", series: "Hollow Knight" },
     { title: "Portal 2", image: "portal-2", score: 10, year: 2011, genre: "Puzzle", studio: "Valve" },

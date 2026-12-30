@@ -1,6 +1,6 @@
 // A page of scored things (movies, games or books): a wall of covers you can search,
-// open up close, scroll by score with the rail, or swap for stats.
-import { button, coverImage, el, icon, iconButton, loadImage, reducedMotion, scoreLabel, setIcon } from '/elements.js';
+// click to pin their scores, scroll by score with the rail, or swap for stats.
+import { button, coverImage, el, iconButton, loadImage, reducedMotion, scoreLabel, setIcon } from '/elements.js';
 import { createRail } from '/rail.js';
 import { createStats } from '/stats.js';
 
@@ -16,14 +16,11 @@ export function showLibrary(kind, list) {
     room.append(wall);
 
     const setHash = hash => history.replaceState(history.state, '', hash ? '#' + hash : location.pathname + location.search);
-    const enlarge = createCloseUp(() => setHash(statsOpen() ? 'stats' : ''));
-    const open = (item, from) => { enlarge(item, from); setHash(item.image); };
-
-    for (const item of items) item.node = wallCover(kind, item, open);
+    for (const item of items) item.node = wallCover(kind, item);
 
     let shown = items;
     const rail = createRail(wall, () => shown);
-    const stats = createStats(kind, items, open);
+    const stats = createStats(kind, items);
     const statsOpen = () => stats.room.isConnected;
 
     function hang(query) {
@@ -66,7 +63,6 @@ export function showLibrary(kind, list) {
     input.addEventListener('blur', () => { if (!input.value) closeFind(); });
     input.addEventListener('keydown', e => {
         if (e.key === 'Escape') closeFind();
-        if (e.key === 'Enter' && input.value && shown.length === 1) { input.blur(); open(shown[0], shown[0].node); }
     });
     document.addEventListener('keydown', e => {
         if (e.key !== '/' || e.target === input) return;
@@ -102,15 +98,9 @@ export function showLibrary(kind, list) {
         rail.paint();
     }
 
-    // ----- links straight to a cover (#parasite) or to the stats (#stats)
+    // ----- a link straight to the stats (#stats)
     function visitHash() {
-        const hash = location.hash.slice(1);
-        const item = items.find(i => i.image === hash);
-        if (item) {
-            if (statsOpen()) toggleStats(false);
-            rail.goTo(item);
-            open(item, item.node);
-        } else if (hash === 'stats' && !statsOpen()) toggleStats(false);
+        if (location.hash === '#stats' && !statsOpen()) toggleStats(false);
     }
 
     hang('');
@@ -137,8 +127,9 @@ function describe(kind, entry) {
     return item;
 }
 
-function wallCover(kind, item, open) {
-    const node = button('item', () => open(item, node));
+function wallCover(kind, item) {
+    // clicking pins the score open, so several can be compared at once
+    const node = button('item', () => node.setAttribute('aria-pressed', node.getAttribute('aria-pressed') !== 'true'));
     const over = el('span', 'over');
     over.append(scoreLabel(item.score), el('span', '', item.title));
     if (item.cameo) {
@@ -151,50 +142,6 @@ function wallCover(kind, item, open) {
     node.append(coverImage(item.src), over);
     node.setAttribute('aria-label', `${item.title}, ${item.score} out of 10`);
     return node;
-}
-
-// ---------- one cover, up close ----------
-
-function facts(item) {
-    const box = el('div', 'facts');
-    const add = (name, label, value) => {
-        if (!value) return;
-        const fact = el('div', 'fact');
-        fact.title = label;
-        fact.append(icon(name), el('span', 'visually-hidden', label), el('span', '', value));
-        box.append(fact);
-    };
-    add('year', 'Year', item.year);
-    for (const director of item.directors || []) add('person', 'Directed by', director);
-    add('person', 'Written by', item.author);
-    add('studio', 'Made by', item.studio);
-    add('series', 'Series', item.series);
-    add('genre', 'Genre', item.genre);
-    add('country', 'From', item.country);
-    add('pages', 'Length', item.pages && `${item.pages} pages`);
-    return box;
-}
-
-function createCloseUp(onclose) {
-    const dialog = el('dialog', 'widget close-up');
-    document.body.append(dialog);
-    dialog.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('close', onclose);
-
-    return (item, from) => {
-        const img = new Image(), words = el('div', 'close-up-words');
-        img.src = item.src;
-        img.alt = '';
-        words.append(scoreLabel(item.score), el('div', 'serif-title', item.title), facts(item));
-        if (item.note) words.append(el('div', 'note', item.note));
-        const close = iconButton('close', 'Close', () => dialog.close());
-        close.classList.add('close-up-shut');
-        dialog.setAttribute('aria-label', item.title);
-        dialog.replaceChildren(img, words, close);
-        const start = from.getBoundingClientRect();
-        if (!dialog.open) dialog.showModal();
-        if (!reducedMotion.matches && start.width) img.animate(moveFrom(start, img.getBoundingClientRect()), { duration: 380, easing: EASE });
-    };
 }
 
 // ---------- movement ----------
