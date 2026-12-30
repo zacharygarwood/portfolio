@@ -1,22 +1,9 @@
-// Hover a section link on the home page and something from that page dithers in beside the text.
+// Hover a section link on the home page and something from that page shows beside the text.
 import { el, loadImage, reducedMotion, scoreLabel, wait } from '/elements.js';
 
-const SHOWN = 8;          // how many things each link cycles through
-const PIXEL = 2;          // css px per dither dot
-const INK = '#1c1c1a';
-const PAPER = '#fdfdfc';
-
-// 8x8 ordered dither thresholds, 0 to 1
-const BAYER = [
-    [0, 32, 8, 40, 2, 34, 10, 42],
-    [48, 16, 56, 24, 50, 18, 58, 26],
-    [12, 44, 4, 36, 14, 46, 6, 38],
-    [60, 28, 52, 20, 62, 30, 54, 22],
-    [3, 35, 11, 43, 1, 33, 9, 41],
-    [51, 19, 59, 27, 49, 17, 57, 25],
-    [15, 47, 7, 39, 13, 45, 5, 37],
-    [63, 31, 55, 23, 61, 29, 53, 21],
-].map(row => row.map(v => (v + 0.5) / 64));
+const SHOWN = 8;    // how many things each link cycles through
+const FADE = 500;   // ms
+const HOLD = 1300;  // ms each picture stays once it has faded in
 
 const covers = (folder, items) => items.slice(0, SHOWN)
     .map(item => ({ src: `/images/${folder}/${item.image}.webp`, title: item.title, score: item.score }));
@@ -28,58 +15,30 @@ async function fromPage(url, selector, read) {
     return [...page.querySelectorAll(selector)].slice(0, SHOWN).map(read);
 }
 
-// size is in dither dots
+// size is in css px
 const SECTIONS = {
     '/projects.html': {
-        size: [80, 60],
+        size: [160, 120],
         load: () => fromPage('/projects.html', '.release-row', row => {
             const media = row.querySelector('.dither-image img, .dither-image video');
             return { src: media.getAttribute('poster') || media.getAttribute('src'), title: row.querySelector('h3').textContent };
         }),
     },
-    '/games.html': { size: [72, 108], load: async () => covers('games', (await import('/games.js')).games) },
-    '/movies.html': { size: [72, 108], load: async () => covers('movies', (await import('/movies.js')).movies) },
-    '/books.html': { size: [72, 108], load: async () => covers('books', (await import('/books.js')).books) },
+    '/games.html': { size: [144, 216], load: async () => covers('games', (await import('/games.js')).games) },
+    '/movies.html': { size: [144, 216], load: async () => covers('movies', (await import('/movies.js')).movies) },
+    '/books.html': { size: [144, 216], load: async () => covers('books', (await import('/books.js')).books) },
     '/photos.html': {
-        size: [80, 80],
+        size: [160, 160],
         // the first srcset entry is the small version
         load: () => fromPage('/photos.html', '.photos img', img => ({ src: img.getAttribute('srcset').split(' ')[0] })),
     },
 };
 
-// Cover-fit the picture and return each dot's brightness, stretched so dull pictures still use the whole range.
-function brightness(img, w, h) {
-    const canvas = el('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-    const iw = img.naturalWidth * scale, ih = img.naturalHeight * scale;
-    ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
-    const p = ctx.getImageData(0, 0, w, h).data;
-    const dots = Array.from({ length: w * h }, (_, i) => 0.299 * p[i * 4] + 0.587 * p[i * 4 + 1] + 0.114 * p[i * 4 + 2]);
-    const sorted = [...dots].sort((a, b) => a - b);
-    const low = sorted[Math.floor(sorted.length * 0.03)], high = sorted[Math.floor(sorted.length * 0.97)];
-    return dots.map(v => (v - low) / (high - low || 1));
-}
-
-// Draw only the dots whose turn falls between two moments, so a picture arrives as grain.
-function drawGrain(ctx, dots, w, h, from, to) {
-    for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-            const turn = BAYER[y % 8][x % 8];
-            if (turn <= from || turn > to) continue;
-            ctx.fillStyle = dots[y * w + x] > BAYER[y % 4][x % 4] ? PAPER : INK;
-            ctx.fillRect(x, y, 1, 1);
-        }
-    }
-}
-
 const box = el('div', 'widget peek');
-const canvas = el('canvas');
+const frame = el('div', 'peek-frame');
 const caption = el('div', 'peek-caption');
+box.append(frame, caption);
 box.setAttribute('aria-hidden', 'true');
-box.append(canvas, caption);
 box.hidden = true;
 document.body.append(box);
 
@@ -90,37 +49,35 @@ async function peek(link, section) {
     const [w, h] = section.size;
     const text = link.closest('p').getBoundingClientRect();
     const left = text.right + 40;
-    if (left + w * PIXEL > innerWidth - 16) return;
+    if (left + w > innerWidth - 16) return;
 
     section.items ||= section.load();
     const items = await section.items;
     if (mine !== current) return;
 
-    canvas.width = w;
-    canvas.height = h;
-    canvas.style.width = w * PIXEL + 'px';
-    canvas.style.height = h * PIXEL + 'px';
     const middle = link.getBoundingClientRect().top + link.offsetHeight / 2;
     box.style.left = left + 'px';
-    box.style.top = Math.max(16, Math.min(innerHeight - h * PIXEL - 60, middle - h * PIXEL / 2)) + 'px';
+    box.style.top = Math.max(16, Math.min(innerHeight - h - 60, middle - h / 2)) + 'px';
 
-    const ctx = canvas.getContext('2d');
-    const steps = reducedMotion.matches ? 1 : 16;
+    const fadeIn = node => node.animate({ opacity: [0, 1] }, { duration: FADE, easing: 'ease-in-out' });
+    let previous = [];
     for (let n = 0; ; n++) {
         const item = items[n % items.length];
-        const dots = brightness(await loadImage(item.src), w, h);
+        const img = await loadImage(item.src);
+        img.width = w;
+        img.height = h;
         if (mine !== current) return;
         caption.replaceChildren();
         if (item.score) caption.append(scoreLabel(item.score));
         if (item.title) caption.append(el('span', '', item.title));
+        // the old picture stays underneath, so the new one fades in over it and not over the page
+        frame.replaceChildren(...previous, img);
+        previous = [img];
         box.hidden = false;
-        for (let s = 1; s <= steps; s++) {
-            drawGrain(ctx, dots, w, h, (s - 1) / steps, s / steps);
-            await wait(24);
-            if (mine !== current) return;
-        }
         if (reducedMotion.matches) return;
-        await wait(1000);
+        fadeIn(img);
+        fadeIn(caption);
+        await wait(FADE + HOLD);
         if (mine !== current) return;
     }
 }

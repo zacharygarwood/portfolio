@@ -125,10 +125,7 @@ export function showLibrary(kind, list) {
         if (statsOpen()) stats.build();
     }).observe(room);
 
-    colourCovers(items, rail.paint).then(() => {
-        // the lengths chart is drawn in the covers' colours, which a first visit has only just worked out
-        if (kind === 'books' && statsOpen()) stats.build();
-    });
+    colourCovers(items, rail.paint);
 }
 
 // Fills in what every kind shares: src, makers, country, and the words search looks through.

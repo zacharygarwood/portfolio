@@ -373,7 +373,33 @@ main {
     max-width: 1120px;
     min-height: 100svh;
     margin: 0 auto;
-    padding: 1.75rem 3rem 2rem;
+    padding: 0 3rem 2rem;
+}
+
+/* stays put while the page scrolls under it, so home is always one click away */
+.page-top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    height: 3.25rem;
+    background: var(--bg);
+    font-size: 0.8rem;
+}
+
+.page-top a {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    color: var(--text-muted);
+}
+
+.page-top a:hover {
+    color: var(--text);
+}
+
+/* keeps whatever the keyboard focuses out from under .page-top */
+html:has(.page-top) {
+    scroll-padding-top: 4rem;
 }
 
 .page-heading {
@@ -381,7 +407,7 @@ main {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 3.5rem 0 1.75rem;
+    padding: 2rem 0 1.75rem;
 }
 
 .page-heading h1 {
@@ -630,10 +656,14 @@ main {
     pointer-events: none;
 }
 
-.peek canvas {
-    display: block;
+.peek-frame {
+    display: grid;
+}
+
+.peek img {
+    grid-area: 1 / 1;
     border-radius: 2px;
-    image-rendering: pixelated;
+    object-fit: cover;
 }
 
 .peek-caption {
@@ -1273,43 +1303,6 @@ html.railed {
     gap: 16px;
 }
 
-.lengths {
-    --w: 58px;
-    display: grid;
-    gap: 18px;
-}
-
-.length {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.length-body {
-    display: grid;
-    flex: 1;
-    gap: 10px;
-    min-width: 0;
-}
-
-.length-body .serif-title {
-    font-size: 19px;
-}
-
-.length-bar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding-right: 54px;
-}
-
-.length-bar i {
-    flex: none;
-    height: 12px;
-    background: currentColor;
-    border-radius: 2px;
-}
-
 .picks {
     --w: 66px;
     display: grid;
@@ -1442,11 +1435,11 @@ html.railed {
     }
 
     .page {
-        padding: 1.25rem 1.5rem 2rem;
+        padding: 0 1.5rem 2rem;
     }
 
     .page-heading {
-        padding: 2.5rem 0 1.5rem;
+        padding: 0.5rem 0 1.5rem;
     }
 
     .release-row {

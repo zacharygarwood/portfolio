@@ -124,21 +124,6 @@ export function createStats(kind, items, open) {
         return tiles;
     }
 
-    function lengths() {
-        const box = el('div', 'lengths');
-        const longest = Math.max(...items.map(book => book.pages));
-        for (const book of [...items].sort((a, b) => b.pages - a.pages)) {
-            const line = el('div', 'length'), body = el('div', 'length-body'), track = el('div', 'length-bar'), fill = el('i');
-            fill.style.width = book.pages / longest * 100 + '%';
-            fill.style.background = book.color || '';
-            track.append(fill, el('span', 'badge', book.pages));
-            body.append(el('div', 'serif-title', book.title), track);
-            line.append(cover(book), body);
-            box.append(line);
-        }
-        return box;
-    }
-
     // picks: [what it is the best of, group]; a group is missing when nothing qualifies
     function favorites(picks) {
         const box = el('div', 'picks');
@@ -194,7 +179,6 @@ export function createStats(kind, items, open) {
         if (series.length) part('series', runs(series));
         if (repeatMakers.length) part(makerName + 's', runs(repeatMakers));
         if (kind === 'movies') part('from abroad', rows(countries.filter(g => g.name !== 'United States')));
-        if (kind === 'books') part('lengths', lengths());
 
         const least = kind === 'books' ? 2 : 3;
         const bestDecade = best(decades, least);
